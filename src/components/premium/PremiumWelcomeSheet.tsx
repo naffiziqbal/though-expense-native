@@ -15,13 +15,13 @@ const highlights = [
 ];
 
 export function PremiumWelcomeSheet() {
-  const { colors, isDark } = useTheme();
+  const { colors } = useTheme();
   const router = useRouter();
   const visible = usePremiumWelcomeStore((s) => s.visible);
   const close = usePremiumWelcomeStore((s) => s.close);
   const name = useAuthStore((s) => s.user?.name?.trim());
 
-  const greeting = name ? `Welcome to Premium, ${name}!` : 'Welcome to Premium!';
+  const greeting = name ? `${name}, you’re on Premium` : 'You’re on Premium';
 
   const dismiss = () => close();
 
@@ -48,7 +48,7 @@ export function PremiumWelcomeSheet() {
           </View>
           <Text style={[styles.title, { color: colors.textPrimary }]}>{greeting}</Text>
           <Text style={[styles.body, { color: colors.textSecondary }]}>
-            You’ve unlocked the full ThoughtExpense experience. Here’s what’s new for you:
+            Here’s what you can use now:
           </Text>
           <View style={{ gap: spacing.s2, width: '100%' }}>
             {highlights.map((item) => (
@@ -63,7 +63,7 @@ export function PremiumWelcomeSheet() {
             <Button title="Continue" variant="outline" size="lg" onPress={dismiss} />
           </View>
           <Text style={{ color: colors.textMuted, fontSize: fontSize.xs, textAlign: 'center' }}>
-            {isDark ? 'Thank you for supporting ThoughtExpense.' : 'Thanks for going Premium — happy tracking!'}
+            Thank you for supporting ThoughtExpense
           </Text>
         </Pressable>
       </Pressable>
@@ -97,7 +97,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: fontSize.xl,
-    fontFamily: fonts.bold,
+    fontFamily: fonts.semibold,
     textAlign: 'center',
   },
   body: {

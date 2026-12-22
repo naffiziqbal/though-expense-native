@@ -11,7 +11,7 @@ const CATEGORY_ICONS: Record<string, IoniconName> = {
   Entertainment: 'film',
   Healthcare: 'medkit',
   Education: 'school',
-  'Personal Care': 'sparkles',
+  'Personal Care': 'body',
   Fees: 'card',
   Other: 'cube',
 };
@@ -25,7 +25,7 @@ const KEYWORD_ICONS: Array<[string[], IoniconName]> = [
   [['entertain', 'movie', 'game', 'music', 'netflix'], 'film'],
   [['health', 'medic', 'doctor', 'pharma', 'hospital'], 'medkit'],
   [['educat', 'school', 'course', 'book', 'tuition'], 'school'],
-  [['personal', 'salon', 'gym', 'fitness', 'hair'], 'sparkles'],
+  [['personal', 'salon', 'gym', 'fitness', 'hair'], 'body'],
   [['fee', 'subscription', 'member', 'bank'], 'card'],
 ];
 
@@ -36,34 +36,4 @@ export function getCategoryIcon(category: string): IoniconName {
     if (keywords.some((k) => lower.includes(k))) return icon;
   }
   return 'pricetag';
-}
-
-/** Emoji per category for budget breakdown cards (ported from budget page). */
-const CATEGORY_EMOJI: Record<string, string> = {
-  food: '🍽️',
-  groceries: '🥬',
-  grocery: '🥬',
-  rent: '🏠',
-  transport: '🚗',
-  transportation: '🚗',
-  gas: '⛽',
-  fuel: '⛽',
-  health: '❤️',
-  medical: '🏥',
-  healthcare: '🏥',
-  entertainment: '🎬',
-  utilities: '💡',
-  shopping: '🛍️',
-  education: '📚',
-  dining: '🍴',
-  fitness: '💪',
-  gym: '💪',
-  subscriptions: '📱',
-  travel: '✈️',
-  other: '📦',
-};
-
-export function getCategoryEmoji(category: string): string {
-  const key = category.trim().toLowerCase();
-  return CATEGORY_EMOJI[key] ?? '📦';
 }

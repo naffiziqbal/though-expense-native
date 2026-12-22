@@ -52,7 +52,7 @@ export default function LoginScreen() {
       const response = await api.login({ email, password });
       if (response.success) {
         setUser(response.data.user);
-        toast.success('Login successful!');
+        toast.success('Signed in');
         router.replace('/(tabs)/add');
       }
     } catch (error) {
@@ -75,10 +75,10 @@ export default function LoginScreen() {
           </View>
           <View style={{ flex: 1, minWidth: 0 }}>
             <Text style={[styles.title, { color: colors.textPrimary }]} numberOfLines={1}>
-              Welcome back
+              Sign in
             </Text>
             <Text style={[styles.subtitle, { color: colors.textSecondary }]} numberOfLines={1}>
-              Thought Expense · sign in to continue
+              to your ThoughtExpense account
             </Text>
           </View>
         </View>
@@ -169,7 +169,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: fontSize.lg,
-    fontFamily: fonts.bold,
+    fontFamily: fonts.semibold,
   },
   subtitle: {
     fontSize: fontSize.xs,

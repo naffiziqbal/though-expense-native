@@ -82,7 +82,7 @@ export default function PremiumScreen() {
       const active = await restorePurchases();
       if (active) {
         if (user) setUser({ ...user, isPremium: true });
-        toast.success('Purchases restored!');
+        toast.success('Purchases restored');
         setTimeout(refreshUserFromServer, 2500);
       } else {
         toast.info('No previous purchases found for this account.');
@@ -209,7 +209,7 @@ export default function PremiumScreen() {
                       </Text>
                       {badge ? (
                         <View style={[styles.saveBadge, { backgroundColor: colors.accent }]}>
-                          <Text style={{ color: colors.onAccent, fontSize: 10, fontFamily: fonts.bold }}>{badge}</Text>
+                          <Text style={{ color: colors.onAccent, fontSize: 10, fontFamily: fonts.semibold }}>{badge}</Text>
                         </View>
                       ) : null}
                     </View>

@@ -96,7 +96,7 @@ export default function TabsLayout() {
               accessibilityRole="button"
             >
               <View {...addTarget} style={styles.fabTarget}>
-                <View style={[styles.fab, { backgroundColor: colors.accent, shadowColor: colors.accent }]}>
+                <View style={[styles.fab, { backgroundColor: colors.accent, shadowColor: '#101A26' }]}>
                   <TabAddIcon color={colors.onAccent} size={28} />
                 </View>
               </View>
@@ -159,7 +159,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.35,
+    shadowOpacity: 0.18,
     shadowRadius: 10,
     elevation: 8,
   },

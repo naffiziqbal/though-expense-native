@@ -230,7 +230,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: fontSize.xl,
-    fontFamily: fonts.bold,
+    fontFamily: fonts.semibold,
   },
   subtitle: {
     fontSize: fontSize.sm,
@@ -253,7 +253,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     paddingVertical: spacing.s3,
     fontSize: 28,
-    fontFamily: fonts.bold,
+    fontFamily: fonts.semibold,
     textAlign: 'center',
     letterSpacing: 12,
   },

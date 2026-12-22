@@ -18,7 +18,7 @@ import {
   monthLabel,
 } from '../../lib/budgetDashboard';
 import { api, getErrorMessage } from '../../lib/api';
-import { getCategoryEmoji } from '../../lib/categoryIcons';
+import { CategoryIconBubble } from '../../components/CategoryIconBubble';
 import type { BudgetSummary, CategoryBudgetProgress, Expense } from '../../lib/types';
 import { formatCurrency } from '../../lib/utils';
 import { toast } from '../../store/toastStore';
@@ -297,8 +297,8 @@ export default function BudgetScreen() {
         <Text style={{ color: colors.textMuted, fontSize: fontSize.xs, marginTop: spacing.s1, lineHeight: 18 }}>
           {CATEGORY_BUDGET_INPUT_HINT}
         </Text>
-        <View style={[styles.magicInput, { borderColor: colors.border, backgroundColor: colors.inputBg, marginTop: spacing.s3 }]}>
-          <Ionicons name="sparkles" size={18} color={colors.accent} style={{ marginTop: 2 }} />
+        <View style={[styles.categoryInput, { borderColor: colors.border, backgroundColor: colors.inputBg, marginTop: spacing.s3 }]}>
+          <Ionicons name="create-outline" size={18} color={colors.accent} style={{ marginTop: 2 }} />
           <TextInput
             value={categoryText}
             onChangeText={setCategoryText}
@@ -367,9 +367,7 @@ export default function BudgetScreen() {
                     onPress={() => handleCategoryClick(b.category)}
                     style={[styles.catRow, i < categoryBudgets.length - 1 && { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border }]}
                   >
-                    <View style={[styles.emojiBubble, { backgroundColor: colors.inputBg }]}>
-                      <Text style={{ fontSize: 18 }}>{getCategoryEmoji(b.category)}</Text>
-                    </View>
+                    <CategoryIconBubble category={b.category} size={36} />
                     <View style={{ flex: 1, minWidth: 0 }}>
                       <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: spacing.s2 }}>
                         <Text style={{ color: colors.textPrimary, fontFamily: fonts.medium, fontSize: fontSize.sm }} numberOfLines={1}>
@@ -531,7 +529,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.lg,
     padding: spacing.s4,
   },
-  magicInput: {
+  categoryInput: {
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: spacing.s2,
@@ -573,13 +571,6 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
     gap: spacing.s3,
     padding: spacing.s3,
-  },
-  emojiBubble: {
-    width: 36,
-    height: 36,
-    borderRadius: radius.md,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
   pastToggle: {
     flexDirection: 'row',

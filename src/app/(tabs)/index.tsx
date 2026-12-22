@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '@expo/vector-icons';
+import { format } from 'date-fns';
 import { useFocusEffect, useRouter } from 'expo-router';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -25,7 +26,6 @@ import {
   expensesToday,
   isoDay,
   sumExpensesOnDay,
-  timeOfDayGreeting,
 } from '../../lib/homeDashboard';
 import { addPendingToTotals } from '../../lib/pendingExpenses';
 import { TOUR_TARGETS } from '../../lib/tourSteps';
@@ -207,10 +207,10 @@ export default function HomeScreen() {
     >
       <View style={styles.headerRow}>
         <View>
-          <Text style={[styles.greeting, { color: colors.textMuted }]}>{timeOfDayGreeting()}</Text>
-          <Text style={[styles.nameAccent, { color: colors.accent }]}>
-            {user?.name?.split(/\s+/)[0] || 'User'}
+          <Text style={[styles.headerName, { color: colors.textMuted }]}>
+            {user?.name?.split(/\s+/)[0] || 'Your spending'}
           </Text>
+          <Text style={[styles.headerTitle, { color: colors.textPrimary }]}>{format(new Date(), 'MMMM yyyy')}</Text>
         </View>
         <Pressable
           onPress={openNotifications}
@@ -298,7 +298,7 @@ export default function HomeScreen() {
           onPress={() => pushHiddenTab(router, '/assistant', '/(tabs)')}
           style={[styles.insightCard, { backgroundColor: insightPanelBg }]}
         >
-          <Ionicons name="sparkles" size={20} color={colors.accent} style={{ marginTop: 2 }} />
+          <Ionicons name="bulb-outline" size={20} color={colors.accent} style={{ marginTop: 2 }} />
           <View style={{ flex: 1 }}>
             <Text style={[styles.insightTitle, { color: colors.textPrimary }]} numberOfLines={2}>
               {featuredInsight.content.split(/[.!?]/)[0]?.trim() || featuredInsight.content}
@@ -333,7 +333,7 @@ export default function HomeScreen() {
             <View style={styles.goalTop}>
               <View style={styles.goalIdentity}>
                 <View style={[styles.goalIcon, { backgroundColor: progressTrack }]}>
-                  <Ionicons name="laptop-outline" size={20} color={colors.accent} />
+                  <Ionicons name="flag-outline" size={20} color={colors.accent} />
                 </View>
                 <View style={{ flex: 1, minWidth: 0 }}>
                   <Text style={[styles.goalName, { color: colors.textPrimary }]} numberOfLines={1}>
@@ -406,7 +406,7 @@ export default function HomeScreen() {
                   </Text>
                 </View>
                 <Text style={[styles.todayAmount, { color: colors.textPrimary }]}>
-                  -{expense.amount.toFixed(0)}
+                  {formatCurrency(expense.amount, expense.currency)}
                 </Text>
               </Pressable>
             ))}
@@ -419,8 +419,8 @@ export default function HomeScreen() {
           <EmptyState
             icon="create-outline"
             title="No expenses yet"
-            message="Start tracking your expenses by adding your first entry"
-            actionTitle="Add Your First Expense"
+            message="Type something like coffee 120 to log your first one"
+            actionTitle="Add an expense"
             onAction={() => router.push('/(tabs)/add')}
           />
         </Card>
@@ -481,11 +481,11 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
   },
-  greeting: {
+  headerName: {
     fontSize: fontSize.xs,
     fontFamily: fonts.medium,
   },
-  nameAccent: {
+  headerTitle: {
     fontSize: 20,
     fontFamily: fonts.medium,
     marginTop: 2,
@@ -500,7 +500,7 @@ const styles = StyleSheet.create({
   bellDot: {
     position: 'absolute',
     top: 8,
-    right: 9,
+    right: 8,
     width: 8,
     height: 8,
     borderRadius: shape.pill,
@@ -521,11 +521,12 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontFamily: fonts.semibold,
     paddingHorizontal: 10,
-    paddingVertical: 3,
+    paddingVertical: 4,
     borderRadius: radius.full,
     overflow: 'hidden',
   },
   heroAmount: {
+    fontVariant: ['tabular-nums'],
     fontSize: 32,
     fontFamily: fonts.medium,
     letterSpacing: -0.5,
@@ -554,33 +555,34 @@ const styles = StyleSheet.create({
   paceLegend: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginTop: 6,
+    marginTop: 8,
   },
   paceLegendText: {
     fontSize: 11,
   },
   statRow: {
     flexDirection: 'row',
-    gap: 10,
+    gap: 12,
     marginTop: spacing.s2,
   },
   statTile: {
     flex: 1,
     borderRadius: shape.control,
     paddingHorizontal: 12,
-    paddingVertical: 10,
+    paddingVertical: 12,
     gap: 2,
   },
   statLabel: {
     fontSize: 11,
   },
   statValue: {
+    fontVariant: ['tabular-nums'],
     fontSize: fontSize.md,
     fontFamily: fonts.medium,
   },
   insightCard: {
     borderRadius: shape.card,
-    padding: 14,
+    padding: 16,
     flexDirection: 'row',
     gap: 12,
     alignItems: 'flex-start',
@@ -624,7 +626,7 @@ const styles = StyleSheet.create({
   goalIdentity: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    gap: 12,
     flex: 1,
     minWidth: 0,
   },
@@ -659,14 +661,14 @@ const styles = StyleSheet.create({
   },
   goalChip: {
     paddingHorizontal: 12,
-    paddingVertical: 5,
+    paddingVertical: 8,
     borderRadius: radius.full,
   },
   todayRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    paddingHorizontal: 14,
+    paddingHorizontal: 16,
     paddingVertical: 12,
   },
   todayTitle: {
@@ -678,6 +680,7 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   todayAmount: {
+    fontVariant: ['tabular-nums'],
     fontSize: fontSize.sm,
     fontFamily: fonts.medium,
   },

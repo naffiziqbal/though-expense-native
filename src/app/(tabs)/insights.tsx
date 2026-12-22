@@ -213,10 +213,10 @@ export default function InsightsScreen() {
       <View style={styles.pageHeader}>
         <View style={{ flex: 1, minWidth: 0 }}>
           <Text style={{ color: colors.textPrimary, fontFamily: fonts.semibold, fontSize: fontSize.md }}>Insights</Text>
-          <Text style={{ color: colors.textMuted, fontSize: fontSize.xs, marginTop: 2 }}>Charts, trends, and AI tips</Text>
+          <Text style={{ color: colors.textMuted, fontSize: fontSize.xs, marginTop: 2 }}>Where your money went</Text>
         </View>
         <Pressable onPress={openAdvisor} hitSlop={8} style={styles.advisorLink}>
-          <Ionicons name="sparkles" size={16} color={colors.accent} />
+          <Ionicons name="chatbubble-outline" size={16} color={colors.accent} />
           <Text style={{ color: colors.accent, fontFamily: fonts.semibold, fontSize: fontSize.sm }}>AI advisor</Text>
           <Ionicons name="chevron-forward" size={16} color={colors.accent} />
         </Pressable>
@@ -258,7 +258,7 @@ export default function InsightsScreen() {
       {!insightDismissed && primaryInsight ? (
         <Card style={[styles.insightCard, { borderColor: `${colors.accent}66` }]}>
           <View style={styles.insightHeader}>
-            <Ionicons name="sparkles" size={16} color={colors.accent} />
+            <Ionicons name="bulb-outline" size={16} color={colors.accent} />
             <Text style={{ color: colors.accent, fontSize: fontSize.xs, fontFamily: fonts.medium }}>AI insight</Text>
             <Text style={{ color: colors.textMuted, fontSize: fontSize.xs, marginLeft: 'auto' }}>
               {briefingUpdating ? 'Updating…' : primaryInsight.updatedLabel}
@@ -307,7 +307,7 @@ export default function InsightsScreen() {
       ) : insightDismissed && primaryInsight ? (
         <Card style={{ paddingVertical: spacing.s3 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.s2 }}>
-            <Ionicons name="sparkles-outline" size={18} color={colors.textMuted} />
+            <Ionicons name="bulb-outline" size={18} color={colors.textMuted} />
             <Text style={{ color: colors.textSecondary, fontSize: fontSize.sm, flex: 1 }}>AI insight hidden</Text>
             <Pressable
               accessibilityLabel="Regenerate insight"

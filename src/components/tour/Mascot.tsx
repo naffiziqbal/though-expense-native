@@ -3,7 +3,6 @@ import Animated, {
   Easing,
   useAnimatedStyle,
   useSharedValue,
-  withRepeat,
   withSequence,
   withTiming,
 } from 'react-native-reanimated';
@@ -27,19 +26,7 @@ interface MascotProps {
  * an asset so she inherits the brand teal and stays crisp at any size.
  */
 export function Mascot({ size = 76, poseKey = 0 }: MascotProps) {
-  const bob = useSharedValue(0);
   const pop = useSharedValue(1);
-
-  useEffect(() => {
-    bob.value = withRepeat(
-      withSequence(
-        withTiming(-5, { duration: 1100, easing: Easing.inOut(Easing.quad) }),
-        withTiming(0, { duration: 1100, easing: Easing.inOut(Easing.quad) })
-      ),
-      -1,
-      false
-    );
-  }, [bob]);
 
   useEffect(() => {
     pop.value = withSequence(
@@ -50,7 +37,7 @@ export function Mascot({ size = 76, poseKey = 0 }: MascotProps) {
   }, [poseKey, pop]);
 
   const style = useAnimatedStyle(() => ({
-    transform: [{ translateY: bob.value }, { scale: pop.value }],
+    transform: [{ scale: pop.value }],
   }));
 
   return (

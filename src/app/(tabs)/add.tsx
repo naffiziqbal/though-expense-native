@@ -130,7 +130,7 @@ export default function AddExpenseScreen() {
         const newInput = rawInput ? `${rawInput}\n${text}` : text;
         setRawInput(newInput);
         updatePreview(newInput);
-        toast.success('Text extracted!');
+        toast.success('Text extracted');
       } else {
         toast.error('No expenses found in the image');
       }
@@ -237,13 +237,13 @@ export default function AddExpenseScreen() {
 
   const stageLabel =
     saveStage === 'text'
-      ? '✓ Text received'
+      ? 'Text received'
       : saveStage === 'amounts'
-        ? '🔍 Identifying amounts'
+        ? 'Identifying amounts'
         : saveStage === 'categorizing'
-          ? '🧠 Categorizing expenses'
+          ? 'Categorizing expenses'
           : saveStage === 'saving'
-            ? `💾 Saving (${itemsToSave.length} left)`
+            ? `Saving (${itemsToSave.length} left)`
             : null;
 
   return (
@@ -254,13 +254,15 @@ export default function AddExpenseScreen() {
           <View>
             <Text style={[styles.title, { color: colors.textPrimary }]}>Quick Log</Text>
             <Text style={{ color: colors.textSecondary, fontSize: fontSize.sm, marginTop: 2 }}>
-              Type details in plain language — AI does the rest
+              Type it the way you would say it
             </Text>
           </View>
 
-          {/* Smart input card */}
+          {/* Input card */}
           <Card {...inputTarget} padded={false}>
             <TextInput
+              selectionColor={colors.accent}
+              cursorColor={colors.accent}
               value={rawInput}
               onChangeText={handleInputChange}
               placeholder="Lunch 500"
@@ -355,7 +357,7 @@ export default function AddExpenseScreen() {
           {/* Detected items indicator */}
           {receiptItems.length > 0 && itemsToSave.length === 0 ? (
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-              <Ionicons name="sparkles" size={14} color={colors.accent} />
+              <Ionicons name="checkmark-circle-outline" size={14} color={colors.accent} />
               <Text style={{ color: colors.accent, fontSize: fontSize.sm, fontFamily: fonts.semibold }}>
                 {receiptItems.length} item{receiptItems.length !== 1 ? 's' : ''} detected
               </Text>
@@ -393,7 +395,7 @@ export default function AddExpenseScreen() {
                       </Pressable>
                     )}
                   </View>
-                  <Text style={{ color: colors.textPrimary, fontFamily: fonts.bold }}>
+                  <Text style={{ color: colors.textPrimary, fontFamily: fonts.semibold }}>
                     -{formatCurrency(item.amount, currency)}
                   </Text>
                   {canDelete ? (
@@ -409,7 +411,7 @@ export default function AddExpenseScreen() {
           {/* Save button */}
           <View {...saveTarget} style={{ paddingBottom: spacing.s3 }}>
             <Button
-              title={stageLabel || 'Save All Items'}
+              title={stageLabel || 'Save all items'}
               onPress={handleSave}
               disabled={!hasContent}
               loading={isSaving && !stageLabel}
@@ -436,7 +438,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: fontSize.xl,
-    fontFamily: fonts.bold,
+    fontFamily: fonts.semibold,
   },
   textarea: {
     minHeight: 120,

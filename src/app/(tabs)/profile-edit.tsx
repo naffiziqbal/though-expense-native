@@ -130,7 +130,7 @@ const styles = StyleSheet.create({
   },
   avatarInitial: {
     fontSize: 40,
-    fontFamily: fonts.bold,
+    fontFamily: fonts.semibold,
     color: '#fff',
   },
   cameraOverlay: {

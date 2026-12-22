@@ -44,14 +44,14 @@ function SavingsPlanBlock({ plan, colors }: { plan: SavingsPlan; colors: ReturnT
             <Text style={{ color: colors.textPrimary, fontFamily: fonts.semibold, fontSize: fontSize.sm }}>{step.category}</Text>
             <Text style={{ color: colors.textSecondary, fontSize: fontSize.xs }}>{step.action}</Text>
           </View>
-          <Text style={{ color: colors.accent, fontFamily: fonts.bold, fontSize: fontSize.sm }}>
+          <Text style={{ color: colors.accent, fontFamily: fonts.semibold, fontSize: fontSize.sm }}>
             +{formatCurrency(step.estimatedMonthlySaving, plan.currency)}
           </Text>
         </View>
       ))}
       <View style={[styles.planTotal, { backgroundColor: colors.accentSoft }]}>
         <Text style={{ color: colors.accent, fontFamily: fonts.semibold, fontSize: fontSize.sm }}>Estimated total</Text>
-        <Text style={{ color: colors.accent, fontFamily: fonts.bold }}>
+        <Text style={{ color: colors.accent, fontFamily: fonts.semibold }}>
           {formatCurrency(plan.estimatedTotalSaving, plan.currency)}/mo
         </Text>
       </View>
@@ -299,7 +299,7 @@ export default function AssistantScreen() {
             <Ionicons name="chevron-back" size={22} color={colors.textPrimary} />
           </Pressable>
           <View style={[styles.heroIcon, { backgroundColor: colors.accentSoft }]}>
-            <Ionicons name="sparkles" size={16} color={colors.accent} />
+            <Ionicons name="chatbubble-outline" size={16} color={colors.accent} />
           </View>
           <View style={{ flex: 1, minWidth: 0 }}>
             <Text style={{ color: colors.textPrimary, fontFamily: fonts.semibold, fontSize: fontSize.sm }}>Penny</Text>

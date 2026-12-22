@@ -68,7 +68,7 @@ export default function SignupScreen() {
       if (response.success) {
         setUser(response.data.user);
         markPending(response.data.user.id);
-        toast.success('Account created successfully!');
+        toast.success('Account created');
         router.replace('/(tabs)');
       }
     } catch (error) {
@@ -222,7 +222,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: fontSize.lg,
-    fontFamily: fonts.bold,
+    fontFamily: fonts.semibold,
   },
   subtitle: {
     fontSize: fontSize.xs,

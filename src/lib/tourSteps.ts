@@ -32,8 +32,8 @@ export const TOUR_STEPS: TourStep[] = [
   {
     id: 'welcome',
     route: '/(tabs)',
-    title: 'Hi, I’m Penny 👋',
-    body: 'Give me 30 seconds and I’ll show you how to track everything you spend — without filling in a single form.',
+    title: 'I’m Penny',
+    body: 'Give me 30 seconds and I’ll show you how to track everything you spend without filling in a single form.',
     cta: 'Show me',
   },
   {

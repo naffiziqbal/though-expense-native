@@ -235,7 +235,7 @@ function NotificationNudge() {
         items={[
           { icon: 'alert-circle-outline', text: 'Heads-up before you overspend' },
           { icon: 'time-outline', text: 'A gentle daily reminder to log' },
-          { icon: 'sparkles-outline', text: 'New insights as they arrive' },
+          { icon: 'bulb-outline', text: 'New insights as they arrive' },
         ]}
       />
       <View style={styles.actions}>
@@ -278,7 +278,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: fontSize.xl,
-    fontFamily: fonts.bold,
+    fontFamily: fonts.semibold,
     textAlign: 'center',
   },
   body: {

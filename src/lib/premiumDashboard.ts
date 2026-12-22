@@ -3,7 +3,7 @@ export const PREMIUM_PAGE_HINT = 'AI advisor, deeper insights, exports, and more
 export const PREMIUM_BENEFITS: { title: string; desc: string }[] = [
   { title: 'Unlimited AI advisor', desc: 'Ask anything about your money — why it changed, how to save' },
   { title: 'Weekly financial briefing', desc: 'Your week in money, with recommendations, by email' },
-  { title: 'Smart alerts', desc: 'Anomaly, trend & waste detection over 12 months of history' },
+  { title: 'Spending alerts', desc: 'Anomaly, trend & waste detection over 12 months of history' },
   { title: 'Full expense history', desc: 'Search and analyze all your past transactions' },
   { title: 'Receipt scanning', desc: 'Scan receipts with camera or upload (web)' },
   { title: 'Import & export (CSV & PDF)', desc: 'Bring in bank or sheet exports and download your ledger anytime' },

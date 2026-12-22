@@ -94,7 +94,7 @@ const styles = StyleSheet.create({
   },
   centerLabel: {
     fontSize: fontSize.xl,
-    fontFamily: fonts.bold,
+    fontFamily: fonts.semibold,
   },
   centerSub: {
     fontSize: fontSize.xs,

@@ -610,7 +610,7 @@ export default function ExpensesScreen() {
           <View style={[styles.freeBanner, { backgroundColor: colors.accentSoft }]}>
             <Text style={{ color: colors.accent, fontSize: fontSize.xs }}>
               Viewing past 3 months.{' '}
-              <Text style={{ fontFamily: fonts.bold, textDecorationLine: 'underline' }}>Upgrade to Premium</Text> for
+              <Text style={{ fontFamily: fonts.semibold, textDecorationLine: 'underline' }}>Upgrade to Premium</Text> for
               full history.
             </Text>
           </View>
@@ -672,7 +672,7 @@ export default function ExpensesScreen() {
               <Ionicons name="options-outline" size={20} color={colors.textPrimary} />
               {activeFiltersCount > 0 ? (
                 <View style={[styles.filterBadge, { backgroundColor: colors.accentSoft }]}>
-                  <Text style={{ color: colors.accent, fontSize: 10, fontFamily: fonts.bold }}>{activeFiltersCount}</Text>
+                  <Text style={{ color: colors.accent, fontSize: 10, fontFamily: fonts.semibold }}>{activeFiltersCount}</Text>
                 </View>
               ) : null}
             </Pressable>
@@ -710,8 +710,7 @@ export default function ExpensesScreen() {
           <View style={[styles.freeBanner, { backgroundColor: colors.accentSoft }]}>
             <Text style={{ color: colors.accent, fontSize: fontSize.xs, fontFamily: fonts.medium }}>
               {searchResults!.length} result{searchResults!.length !== 1 ? 's' : ''}
-              {searchResults!.length > 0 ? ` · ${formatCurrency(searchTotalAmount, searchCurrency)} total` : ''} — tap ✕ to
-              go back
+              {searchResults!.length > 0 ? ` · ${formatCurrency(searchTotalAmount, searchCurrency)} total` : ''}
             </Text>
           </View>
         ) : null}
@@ -1070,7 +1069,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 26,
-    fontFamily: fonts.bold,
+    fontFamily: fonts.semibold,
     letterSpacing: -0.3,
   },
   iconSquare: {
@@ -1113,7 +1112,7 @@ const styles = StyleSheet.create({
   },
   dayTotal: {
     fontSize: fontSize.md,
-    fontFamily: fonts.bold,
+    fontFamily: fonts.semibold,
   },
   filterBadge: {
     position: 'absolute',
@@ -1175,7 +1174,7 @@ const styles = StyleSheet.create({
     minWidth: 72,
   },
   txAmount: {
-    fontFamily: fonts.bold,
+    fontFamily: fonts.semibold,
     fontSize: 16,
     textAlign: 'right',
     letterSpacing: -0.2,

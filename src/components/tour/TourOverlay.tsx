@@ -249,7 +249,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: fontSize.lg,
-    fontFamily: fonts.bold,
+    fontFamily: fonts.semibold,
   },
   body: {
     fontSize: fontSize.sm,

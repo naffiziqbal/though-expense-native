@@ -428,7 +428,7 @@ export default function ProfileScreen() {
             {isPremium ? 'Premium plan' : 'Free plan'}
           </Text>
           <Text style={{ color: colors.textMuted, fontSize: fontSize.xs, marginTop: 2 }} numberOfLines={1}>
-            {isPremium ? user?.subscription?.summaryLine || premiumPlansSubtitle(user) : 'Upgrade to unlock all features'}
+            {isPremium ? user?.subscription?.summaryLine || premiumPlansSubtitle(user) : 'See what Premium adds'}
           </Text>
         </View>
         {!isPremium ? (
@@ -463,7 +463,7 @@ export default function ProfileScreen() {
           )}
         </View>
         <View style={[styles.row, { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border }]}>
-          <Ionicons name="sparkles-outline" size={20} color={colors.textMuted} />
+          <Ionicons name="newspaper-outline" size={20} color={colors.textMuted} />
           <Text style={[styles.rowTitle, { color: colors.textPrimary }]}>Weekly AI briefing</Text>
           {prefsLoading ? (
             <ActivityIndicator size="small" color={colors.accent} />

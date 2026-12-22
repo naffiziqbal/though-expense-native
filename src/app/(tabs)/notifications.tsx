@@ -319,8 +319,7 @@ const styles = StyleSheet.create({
   sectionLabel: {
     fontSize: fontSize.xs,
     fontFamily: fonts.semibold,
-    letterSpacing: 1,
-    color: '#8A98A5',
+    color: '#63717E',
   },
   row: {
     flexDirection: 'row',

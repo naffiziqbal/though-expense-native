@@ -73,6 +73,6 @@ const styles = StyleSheet.create({
   },
   amount: {
     fontSize: fontSize.md,
-    fontFamily: fonts.bold,
+    fontFamily: fonts.semibold,
   },
 });
